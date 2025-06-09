@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">flyra-desktop-tauri</string>
+    <string name="main_activity_title">flyra-desktop-tauri</string>
+</resources>
