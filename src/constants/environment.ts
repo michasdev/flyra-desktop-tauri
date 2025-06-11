@@ -1,5 +1,6 @@
 import { from } from 'env-var'
 const env = from(import.meta.env)
 export const ENVIRONMENT = {
-  BASE_API_URL: env.get('VITE_BASE_API_URL').required().asUrlString()
+  BASE_API_URL: env.get('VITE_BASE_API_URL').required().asUrlString(),
+  VERSION_TEXT: env.get('VITE_VERSION_TEXT').default("v1.0.0-gênesis").asString()
 }

@@ -13,10 +13,12 @@ import {
   sendResetPasswordEmail,
   TSendResetPasswordEmailResponse
 } from '@/services/queries/login/send-reset-password.query'
+import { useNavigate } from 'react-router-dom'
 
 const usePasswordLogin = () => {
   const { setItem } = useLocalStorage()
   const { setUser } = useUserStore((store) => store)
+  const navigate = useNavigate()
   const { mutate, isPending } = useMutation<
     ILoginResponse,
     AxiosError<ILoginResponse>,
@@ -41,6 +43,7 @@ const usePasswordLogin = () => {
           token: response.data.token
         })
         setItem('auth-token', response.data.token)
+        navigate('/home')
         return
       }
 

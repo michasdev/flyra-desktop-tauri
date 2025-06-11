@@ -2,53 +2,56 @@ import './styles/global.css'
 
 import React, { Suspense } from 'react'
 import ReactDOM from 'react-dom/client'
-import LoginPage from './pages/login/login-page'
-import HomePage from './pages/home/home-page'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { Toaster } from '@/components/ui/sonner'
 import QueryProvider from './providers/query.provider'
 import { UserStoreProvider } from '@/providers/stores/user-store.provider'
-import DronePage from '@/pages/drone/drone-page'
 import { ProtectedRoute } from '@/components/shared/auth/protected-route'
+import DashboardLayout from '@/components/dashboard/sidebar-layout'
+import { IconLoader } from '@tabler/icons-react'
+
+const LoginPage = React.lazy(() => import('@/pages/login/login-page'))
+const HomePage = React.lazy(() => import('@/pages/home/home-page'))
+const DronePage = React.lazy(() => import('@/pages/drone/drone-page'))
+
+const SuspenseLoader = () => {
+  return (
+    <div className="w-full h-full flex items-center justify-center">
+      <IconLoader className="animate-spin" />
+    </div>
+  )
+}
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
     <Router>
       <QueryProvider>
         <UserStoreProvider>
-          <Suspense
-            fallback={
-              <div className="h-full w-full bg-background flex items-center justify-center"></div>
-            }
-          >
-            <Toaster position="top-center" />
-            <Routes>
-              <Route
-                path="/"
-                element={
-                  <ProtectedRoute>
-                    <LoginPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/home"
-                element={
-                  <ProtectedRoute>
-                    <HomePage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/drone"
-                element={
-                  <ProtectedRoute>
-                    <DronePage />
-                  </ProtectedRoute>
-                }
-              />
-            </Routes>
-          </Suspense>
+          <Toaster position="top-center" />
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/" element={<ProtectedRoute />}>
+              {/* Layout para rotas protegidas */}
+              <Route element={<DashboardLayout />}>
+                <Route
+                  path="home"
+                  element={
+                    <Suspense fallback={<SuspenseLoader />}>
+                      <HomePage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="drone"
+                  element={
+                    <Suspense fallback={<SuspenseLoader />}>
+                      <DronePage />
+                    </Suspense>
+                  }
+                />
+              </Route>
+            </Route>
+          </Routes>
         </UserStoreProvider>
       </QueryProvider>
     </Router>

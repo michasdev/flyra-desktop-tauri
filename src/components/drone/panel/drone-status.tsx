@@ -3,9 +3,36 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Progress } from '@/components/ui/progress'
 import { type TDroneStatus } from '@/pages/drone/drone-page'
 import { formatTime } from '@/lib/utils'
-export default function DroneStatus({ droneData }: { droneData: TDroneStatus }) {
+import { useEffect, useState } from 'react'
+export default function DroneStatus() {
+  const [droneData, setDroneData] = useState<TDroneStatus>({
+      name: 'Drone-X1',
+      status: 'online',
+      lastConnection: new Date(),
+      cpuUsage: 42,
+      ramUsage: 68,
+      batteryLevel: 76,
+      signalStrength: 85
+    })
+  
+    // Update drone data periodically to simulate real-time updates
+    useEffect(() => {
+      const interval = setInterval(() => {
+        setDroneData((prev) => ({
+          ...prev,
+          lastConnection: new Date(),
+          cpuUsage: Math.floor(Math.random() * 30) + 30,
+          ramUsage: Math.floor(Math.random() * 40) + 50,
+          batteryLevel: Math.max(prev.batteryLevel - Math.floor(Math.random() * 2), 0),
+          signalStrength: Math.floor(Math.random() * 20) + 75
+        }))
+      }, 5000)
+      
+      return () => clearInterval(interval)
+    }, [])
+
   return (
-    <div className="w-full">
+    <div className="w-full flex-1">
       <Card className="card-gradient">
         <CardHeader>
           <CardTitle>Estatísticas do Drone</CardTitle>

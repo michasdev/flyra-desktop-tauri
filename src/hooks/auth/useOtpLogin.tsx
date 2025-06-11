@@ -14,6 +14,7 @@ import {
 } from '@/services/queries/login/login-with-otp.query'
 import { useLocalStorage } from '@/hooks/misc/useLocalStorage'
 import { useUserStore } from '@/hooks/stores/useUserStore'
+import { useNavigate } from 'react-router-dom'
 
 interface IUseOtpLogin {
   setIsOtpLogin?: (isOtpLogin: boolean) => void
@@ -24,6 +25,7 @@ const useOtpLogin = ({ setIsOtpLogin, isOtpForm }: IUseOtpLogin) => {
   const [isOtpSended, setIsOtpSended] = useState(false)
   const [otpTimer, setOtpTimer] = useState(isOtpForm ? 60 : 0)
   const [isAbleToGoToOtp, setIsAbleToGoToOtp] = useState(false)
+    const navigate = useNavigate()
   const { setItem } = useLocalStorage()
   const { setUser } = useUserStore((store) => store)
 
@@ -92,6 +94,7 @@ const useOtpLogin = ({ setIsOtpLogin, isOtpForm }: IUseOtpLogin) => {
           token: response.data.token
         })
         setItem('auth-token', response.data.token)
+        navigate('/home')
         return
       }
       return toast.error('Ocorreu um erro ao fazer login')

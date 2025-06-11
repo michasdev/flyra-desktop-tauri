@@ -12,7 +12,10 @@ export default function DroneMap() {
     fetch('https://basemaps.cartocdn.com/gl/positron-gl-style/style.json', {
       method: 'GET'
     })
-      .then((response: any) => response.data)
+      .then((response: any) => {
+        console.log(response)
+        return response.data
+      })
       .then((data) => setStyle(data as StyleSpecification))
   }, [])
 
