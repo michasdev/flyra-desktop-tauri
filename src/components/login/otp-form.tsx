@@ -82,7 +82,7 @@ export default function OtpForm({
           onClick={() => submit(email, otpCode)}
           disabled={isLoadingLogin || isLoadingSendOtp}
         >
-          {!isLoadingLogin && !isLoadingSendOtp ? 'Entrar' : <Loader size={25} stroke={4} />}
+          {!isLoadingLogin && !isLoadingSendOtp ? 'Entrar' : <Loader />}
         </Button>
         <Button
           variant={'card'}

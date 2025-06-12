@@ -120,3 +120,7 @@ body {
 .card-gradient {
   @apply bg-gradient-to-b from-background/60 shadow-xl shadow-black/20
 }
+
+.card-gradient-inverse {
+  @apply bg-gradient-to-t from-background/60 shadow-xl shadow-black/20
+}

@@ -19,7 +19,7 @@ export function NavOthers({
   }[]
 }) {
   return (
-    <SidebarGroup className="group-data-[collapsible=icon]:hidden">
+    <SidebarGroup className="group-data-[collapsible=icon]:hidden mt-auto">
       <SidebarGroupLabel>Outros</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (

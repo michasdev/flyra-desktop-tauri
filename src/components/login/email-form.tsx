@@ -109,7 +109,7 @@ export default function EmailForm({
           type="submit"
           disabled={isLoadingLogin}
         >
-          {!isLoadingLogin && !isLoadingResetPassword ? 'Entrar' : <Loader size={25} stroke={4} />}
+          {!isLoadingLogin && !isLoadingResetPassword ? 'Entrar' : <Loader />}
         </Button>
         <div className="w-full flex flex-row items-center gap-2 my-1">
           <Separator className="bg-muted w-auto flex-1" />
@@ -133,7 +133,7 @@ export default function EmailForm({
           {!isLoadingSendOtp ? (
             'Receber código de login por email'
           ) : (
-            <Loader size={25} stroke={4} />
+            <Loader />
           )}
         </Button>
         <div className="flex flex-col gap-1 items-center text-sm">

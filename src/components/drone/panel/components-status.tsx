@@ -4,14 +4,14 @@ import { AlertTriangle, Camera, Thermometer, Droplets, MapPin } from 'lucide-rea
 
 export default function ComponentsStatus() {
   return (
-    <Card className="card-gradient">
+    <Card className="card-gradient-inverse">
       <CardHeader className="pb-2">
         <CardTitle>Status dos Componentes</CardTitle>
         <CardDescription className="text-muted-foreground">
           Verifique o status dos componentes em tempo real.
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className='pt-4'>
         <div className="flex w-auto flex-col gap-2">
           {/* Smoke Sensor */}
           <div className="flex flex-row justify-between items-center rounded-lg border border-primary/40 p-3">

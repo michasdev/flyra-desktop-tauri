@@ -122,7 +122,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarContent>
         <NavMain items={data.navMain} />
         <NavDrones items={data.drones} />
-        <NavOthers items={data.projects} />
+        <NavOthers items={data.projects}  />
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} />

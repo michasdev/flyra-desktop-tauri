@@ -1,36 +1,36 @@
-import { useEffect, useRef, useState } from 'react'
-import maplibregl, { StyleSpecification } from 'maplibre-gl'
+import { useEffect, useRef } from 'react'
+import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { fetch } from '@tauri-apps/plugin-http'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { ENVIRONMENT } from '@/constants/environment'
 
 export default function DroneMap() {
   const mapContainer = useRef<HTMLDivElement>(null)
   const map = useRef<maplibregl.Map | null>(null)
-  const [style, setStyle] = useState<StyleSpecification | null>(null)
 
   useEffect(() => {
-    fetch('https://basemaps.cartocdn.com/gl/positron-gl-style/style.json', {
-      method: 'GET'
-    })
-      .then((response: any) => {
-        console.log(response)
-        return response.data
-      })
-      .then((data) => setStyle(data as StyleSpecification))
-  }, [])
-
-  useEffect(() => { 
-    if (map.current || !mapContainer.current || !style) return
+    if (map.current || !mapContainer.current) return
 
     map.current = new maplibregl.Map({
       container: mapContainer.current,
-      style,
-      center: [-0.09, 51.505],
-      zoom: 13
+      style: `https://api.maptiler.com/maps/satellite/style.json?key=${ENVIRONMENT.MAPTILER_KEY}`,
+      center: [-46.633, -23.5505], // São Paulo
+      zoom: 17,
+      maxZoom: 17
     })
+  }, [])
 
-    return () => map.current?.remove()
-  }, [style])
-
-  return <div ref={mapContainer} style={{ width: '100%', height: '500px' }} />
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Localização do Drone</CardTitle>
+        <CardDescription className="text-muted-foreground">
+          Veja a localização do drone em tempo real.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div ref={mapContainer} className="rounded-md" style={{ width: '100%', height: '400px' }} />
+      </CardContent>
+    </Card>
+  )
 }

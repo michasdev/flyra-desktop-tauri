@@ -113,7 +113,7 @@ export default function DroneStatus() {
             />
           </div>
 
-          <div className="rounded-lg border border-muted [background-size:20px_20px] [background-image:radial-gradient(hsl(var(--muted))_1px,transparent_1px)] p-4">
+          <div className="rounded-lg border border-primary/40 [background-size:20px_20px] [background-image:radial-gradient(hsl(var(--muted))_1px,transparent_1px)] p-4">
             <h3 className="mb-2 text-sm font-medium">Logs do Sistema</h3>
             <div className="space-y-2 text-xs text-muted-foreground">
               <div className="flex items-start gap-2">
@@ -138,13 +138,13 @@ export default function DroneStatus() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-lg border border-muted [background-size:20px_20px] [background-image:radial-gradient(hsl(var(--muted))_1px,transparent_1px)] p-4">
+            <div className="rounded-lg border border-primary/40 [background-size:20px_20px] [background-image:radial-gradient(hsl(var(--muted))_1px,transparent_1px)] p-4">
               <div className="text-center">
                 <div className="text-xs text-muted-foreground">Altitude</div>
                 <div className="text-xl font-bold">120m</div>
               </div>
             </div>
-            <div className="rounded-lg border border-muted [background-size:20px_20px] [background-image:radial-gradient(hsl(var(--muted))_1px,transparent_1px)] p-4">
+            <div className="rounded-lg border border-primary/40 [background-size:20px_20px] [background-image:radial-gradient(hsl(var(--muted))_1px,transparent_1px)] p-4">
               <div className="text-center">
                 <div className="text-xs text-muted-foreground">Velocidade</div>
                 <div className="text-xl font-bold">15m/s</div>
