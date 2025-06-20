@@ -53,8 +53,7 @@ const data = {
     {
       title: 'Visão Geral',
       url: '/home',
-      icon: IconHome,
-      isActive: true
+      icon: IconHome
     },
     {
       title: 'Histórico e Relatórios',

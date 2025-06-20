@@ -21,7 +21,7 @@ export default function DroneMap() {
   }, [])
 
   return (
-    <Card>
+    <Card className="card-gradient-inverse">
       <CardHeader>
         <CardTitle>Localização do Drone</CardTitle>
         <CardDescription className="text-muted-foreground">

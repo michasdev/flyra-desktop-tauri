@@ -2,7 +2,7 @@ import './styles/global.css'
 
 import React, { Suspense } from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from '@/components/ui/sonner'
 import QueryProvider from './providers/query.provider'
 import { UserStoreProvider } from '@/providers/stores/user-store.provider'
@@ -30,8 +30,8 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
           <Toaster position="top-center" />
           <Routes>
             <Route path="/login" element={<LoginPage />} />
+            <Route path="*" element={<Navigate to="/home" />} />
             <Route path="/" element={<ProtectedRoute />}>
-              {/* Layout para rotas protegidas */}
               <Route element={<DashboardLayout />}>
                 <Route
                   path="home"

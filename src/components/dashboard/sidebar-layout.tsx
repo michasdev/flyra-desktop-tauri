@@ -27,7 +27,7 @@ export default function DashboardLayout() {
                 <IconWifi className="size-5" />
               </div>
               <span className="text-sm border-l border-border pl-3">
-                Última atualização: {/*formatTime(droneData.lastConnection)*/}
+                Última atualização: agora{/*formatTime(droneData.lastConnection)*/}
               </span>
             </div>
           )}
