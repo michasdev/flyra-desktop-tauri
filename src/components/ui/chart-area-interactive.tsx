@@ -159,7 +159,7 @@ export function ChartAreaInteractive() {
           <span className="@[540px]/card:block hidden">Para os últimos 3 meses</span>
           <span className="@[540px]/card:hidden">Últimos 3 meses</span>
         </CardDescription>
-        <div className="absolute right-4 top-4">
+        <div className="absolute right-4 top-9 min-[440px]:top-4">
           <ToggleGroup
             type="single"
             value={timeRange}
