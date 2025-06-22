@@ -5,8 +5,8 @@ import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/comp
 
 export function SectionCards() {
   return (
-    <div className="*:data-[slot=card]:shadow-xs flex overflow-y-hidden overflow-x-auto gap-2 px-0 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card sm:grid sm:grid-cols-2 md:gap-4 md:px-4 lg:px-6 2xl:grid-cols-4">
-      <Card className="card-gradient max-sm:min-w-[280px] max-sm:max-h-48">
+    <div className="flex min-w-full md:max-w-[calc(100vw-var(--sidebar-width))] gap-2 px-0 overflow-x-auto overflow-y-hidden *:data-[slot=card]:shadow-xs *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card md:gap-4 md:px-4 lg:px-6">
+      <Card className="card-gradient min-w-[280px] flex-1 flex-shrink-0">
         <CardHeader className="relative">
           <CardDescription>Incêndios Detectados</CardDescription>
           <CardTitle className="@[250px]/card:text-3xl text-2xl font-semibold tabular-nums">
@@ -26,7 +26,7 @@ export function SectionCards() {
           <div className="text-muted-foreground">Incêndios detectados nos ultimos 6 meses</div>
         </CardFooter>
       </Card>
-      <Card className="card-gradient max-sm:min-w-[280px] max-sm:max-h-48">
+      <Card className="card-gradient min-w-[280px] max-w-full flex-1 flex-shrink-0">
         <CardHeader className="relative">
           <CardDescription>Prevenção de Incêndios</CardDescription>
           <CardTitle className="@[250px]/card:text-3xl text-2xl font-semibold tabular-nums">
@@ -46,7 +46,7 @@ export function SectionCards() {
           <div className="text-muted-foreground">Possiveis pontos de incêndio detectados</div>
         </CardFooter>
       </Card>
-      <Card className="card-gradient max-sm:min-w-[280px] max-sm:max-h-48">
+      <Card className="card-gradient min-w-[280px] max-w-full flex-1 flex-shrink-0">
         <CardHeader className="relative">
           <CardDescription>Incêndios combatidos </CardDescription>
           <CardTitle className="@[250px]/card:text-3xl text-2xl font-semibold tabular-nums">
@@ -66,7 +66,7 @@ export function SectionCards() {
           <div className="text-muted-foreground">Incêndios combatidos com ajuda da Flyra</div>
         </CardFooter>
       </Card>
-      <Card className="card-gradient max-sm:min-w-[280px] max-sm:max-h-48">
+      <Card className="card-gradient min-w-[280px] max-w-full flex-1 flex-shrink-0">
         <CardHeader className="relative">
           <CardDescription>Áreas Afetadas</CardDescription>
           <CardTitle className="@[250px]/card:text-3xl text-2xl font-semibold tabular-nums">

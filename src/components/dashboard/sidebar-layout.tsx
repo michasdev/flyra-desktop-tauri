@@ -26,28 +26,32 @@ export default function DashboardLayout() {
         <SiteHeader page={routeName[pathname]}>
           {pathname.includes('drone') && (
             <div className="flex flex-row text-muted-foreground gap-3 md:w-full justify-end">
-              <div className="flex flex-row text-green-500 gap-2 justify-end">
+              <div className="flex flex-row text-green-500 gap-2 justify-end items-center">
                 <span className="text-sm font-medium">Conectado</span>
                 <IconWifi className="size-5" />
               </div>
-              {!isMobile && <span className="text-sm border-l border-border pl-3">
+              {!isMobile && <span className="text-xs border-l border-border pl-3 xl:text-sm">
                 Última atualização: agora{/*formatTime(droneData.lastConnection)*/}
               </span>}
             </div>
           )}
         </SiteHeader>
-        <div className="flex flex-1 flex-row max-md:flex-col w-full">
-          <div className="flex flex-auto flex-col gap-4 p-2 pl-0 h-min max-md:px-4">
-            <Outlet />
-          </div>
-          {pathname.includes('drone') && (
-            <div className="min-w-[--sidebar-width+260px] flex flex-col gap-4 p-2 pl-0 h-min max-md:px-4 ">
+        <div className="flex flex-1 flex-col gap-4 p-2 max-md:px-4">
+          <Outlet />
+          {pathname.includes('drone') && isMobile && (
+            <div className="flex flex-col gap-4 p-2 pl-0 h-full">
               <DroneStatus />
               <ComponentsStatus />
             </div>
           )}
         </div>
       </SidebarInset>
+      {pathname.includes('drone') && !isMobile && (
+        <div className="max-w-[var(--sidebar-width)+100px] xl:max-w-fit flex flex-col gap-4 p-2 pl-0 h-full">
+          <DroneStatus />
+          <ComponentsStatus />
+        </div>
+      )}
     </SidebarProvider>
   )
 }
