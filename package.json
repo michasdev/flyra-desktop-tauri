@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "dotenv -e .env -- tsc && vite build",
+    "build:apk": "./build-and-sign-apk.sh",
     "preview": "vite preview",
     "tauri": "tauri"
   },
