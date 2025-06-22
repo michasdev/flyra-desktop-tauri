@@ -3,7 +3,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import DroneLiveVideo from '@/components/drone/video/live'
 export default function DroneVideoWrapper() {
   return (
-    <Card className="card-gradient">
+    <Card className="card-gradient max-md:sticky max-md:top-2 max-md:z-40">
       <CardHeader className="pb-2">
         <CardTitle>Câmeras em Tempo Real</CardTitle>
         <CardDescription className="text-muted-foreground">
