@@ -6,6 +6,8 @@ import { IconWifi } from '@tabler/icons-react'
 import DroneStatus from '@/components/drone/panel/drone-status'
 import ComponentsStatus from '@/components/drone/panel/components-status'
 import { useIsMobile } from '@/hooks/use-mobile'
+import { Status, StatusIndicator, StatusLabel } from '@/components/ui/status'
+import { useBroadcast } from '@/hooks/drone/useBroadcast'
 
 interface IRouteName {
   [key: string]: string
@@ -18,7 +20,7 @@ const routeName: IRouteName = {
 export default function DashboardLayout() {
   const { pathname }: { pathname: keyof typeof routeName } = useLocation()
   const isMobile = useIsMobile()
-
+  const { data, loading } = useBroadcast('bme280')
   return (
     <SidebarProvider>
       <AppSidebar variant="inset" />
@@ -26,10 +28,11 @@ export default function DashboardLayout() {
         <SiteHeader page={routeName[pathname]}>
           {pathname.includes('drone') && (
             <div className="flex flex-row text-muted-foreground gap-3 md:w-full justify-end">
-              <div className="flex flex-row text-green-500 gap-2 justify-end items-center">
-                <span className="text-sm font-medium">Conectado</span>
-                <IconWifi className="size-5" />
-              </div>
+              <Status status="online">
+                <StatusIndicator />
+                <StatusLabel />
+              </Status>
+              {loading && <p>Carregando sensores...</p>}
               {!isMobile && <span className="text-xs border-l border-border pl-3 xl:text-sm">
                 Última atualização: agora{/*formatTime(droneData.lastConnection)*/}
               </span>}

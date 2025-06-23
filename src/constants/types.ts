@@ -5,3 +5,30 @@ export interface IApiResponse {
   statusCode: number
   statusMessage: string
 }
+// types.ts
+export type TBroadcastTopic = 'bme280' | 'gps' | 'status'
+
+export type TBME280Data = {
+  pressure: number
+  temperature: number
+  humidity: number
+}
+
+export type TStatusData = {
+  ramUsage: number
+  cpuUsage: number
+  diskUsage: number
+}
+
+export type TTopicDataMap = {
+  bme280: TBME280Data
+  status: TStatusData
+  gps: any // você pode definir isso depois
+}
+
+export type BroadcastMessage<T = any> = {
+  topic: TBroadcastTopic
+  data: T
+  droneId: string
+  createdAt: string
+}
