@@ -14,10 +14,14 @@ export default function DroneMap() {
     map.current = new maplibregl.Map({
       container: mapContainer.current,
       style: `https://api.maptiler.com/maps/satellite/style.json?key=${ENVIRONMENT.MAPTILER_KEY}`,
-      center: [-46.633, -23.5505], // São Paulo
+      center: [-46.725676, -23.441852], // São Paulo
       zoom: 17,
       maxZoom: 17
     })
+    
+    new maplibregl.Marker({ color: '#4b8bff' }) // você pode customizar com um ícone também
+        .setLngLat([-46.725676, -23.441852])
+        .addTo(map.current)
   }, [])
 
   return (

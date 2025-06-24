@@ -3,15 +3,15 @@ import DroneMap from '@/components/drone/panel/map'
 import { DroneUptimeChart } from '@/components/drone/panel/drone-uptime-chart'
 import { Suspense } from 'react'
 import Loader from '@/components/shared/loader'
-import { PanelLoader } from '@/components/drone/panel/panel-loader'
 export type TDroneStatus = {
   name: string
   status: string
   lastConnection: Date
   cpuUsage: number
   ramUsage: number
-  batteryLevel: number
+  cpuTemp: number
   signalStrength: number
+  normalizedSignal: number
 }
 export default function DronePage() {
   return (

@@ -1,4 +1,3 @@
-import { useBreakpoint } from "@/hooks/misc/useBreakpoint";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
 import { useState, useEffect } from "react";
@@ -101,7 +100,6 @@ export const MultiStepLoader = ({
   loop?: boolean;
 }) => {
   const [currentState, setCurrentState] = useState(0);
-  const is2xl = useBreakpoint('(min-width: 1536px)')
  
   useEffect(() => {
     if (!loading) {
@@ -135,7 +133,6 @@ export const MultiStepLoader = ({
           exit={{
             opacity: 0,
           }}
-          style
           className={`w-[calc(100dvw-16rem)] mt-2 rounded-tl-xl h-full fixed md:left-[16rem] min-2xl:left-[20rem] inset-0 z-[100] flex items-center justify-center backdrop-blur-2xl`}
         >
           <div className="h-96 relative">

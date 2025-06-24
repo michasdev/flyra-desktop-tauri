@@ -2,13 +2,10 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { AppSidebar } from '@/components/dashboard/core/app-sidebar'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { SiteHeader } from '@/components/ui/site-header'
-import { IconWifi } from '@tabler/icons-react'
 import DroneStatus from '@/components/drone/panel/drone-status'
 import ComponentsStatus from '@/components/drone/panel/components-status'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { Status, StatusIndicator, StatusLabel } from '@/components/ui/status'
-import { useBroadcast } from '@/hooks/drone/useBroadcast'
-
 interface IRouteName {
   [key: string]: string
 }
@@ -20,7 +17,6 @@ const routeName: IRouteName = {
 export default function DashboardLayout() {
   const { pathname }: { pathname: keyof typeof routeName } = useLocation()
   const isMobile = useIsMobile()
-  const { data, loading } = useBroadcast('bme280')
   return (
     <SidebarProvider>
       <AppSidebar variant="inset" />
@@ -32,10 +28,10 @@ export default function DashboardLayout() {
                 <StatusIndicator />
                 <StatusLabel />
               </Status>
-              {loading && <p>Carregando sensores...</p>}
-              {!isMobile && <span className="text-xs border-l border-border pl-3 xl:text-sm">
-                Última atualização: agora{/*formatTime(droneData.lastConnection)*/}
-              </span>}
+              <Status status="connecting">
+                <StatusIndicator />
+                <StatusLabel />
+              </Status>
             </div>
           )}
         </SiteHeader>

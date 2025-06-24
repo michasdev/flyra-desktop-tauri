@@ -48,7 +48,7 @@ export const StatusLabel = ({
       <>
         <span className="hidden group-[.online]:block">Online</span>
         <span className="hidden group-[.offline]:block">Offline</span>
-        <span className="hidden group-[.connecting]:block">Conectando...</span>
+        <span className="hidden group-[.connecting]:block">Informações Atualizadas</span>
         <span className="hidden group-[.degraded]:block">Reconectando...</span>
       </>
     )}

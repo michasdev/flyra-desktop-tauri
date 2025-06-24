@@ -15,9 +15,12 @@ export type TBME280Data = {
 }
 
 export type TStatusData = {
-  ramUsage: number
   cpuUsage: number
+  ramUsage: number
   diskUsage: number
+  wifiSignal: number | null
+  cpuTemp: number | null
+  uptime: number
 }
 
 export type TTopicDataMap = {

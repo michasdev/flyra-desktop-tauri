@@ -15,13 +15,12 @@ interface BroadcastStore {
     droneId?: string
   ) => () => void
 }
-
+// @ts-ignore
 export const useBroadcastStore = create<BroadcastStore>((set, get) => {
   // listeners keyed by subscription id
   const listeners = new Map<string, () => void>()
-
   // init connection status
-  set({ status: 'offline', messages: {}, loading: {} })
+  set({ status: 'offline', messages: {}, loading: {} as Record<TBroadcastTopic, boolean> })
 
   // socket event handlers
   socket.on('connect', () => set({ status: 'connected' }))
@@ -77,9 +76,10 @@ export const useBroadcastStore = create<BroadcastStore>((set, get) => {
           const m = topicMsgs[droneId]
           if (m) acc[t] = m.data
         } else {
-          // if multiple drones, last by any? take all? here we send last for each drone
-          acc[t] = Object.values(topicMsgs).map((m: BroadcastMessage) => m.data) as any
-        }
+           //if multiple drones, last by any? take all? here we send last for each drone
+           // @ts-ignore
+           acc[t] = Object.values(topicMsgs).map((m: BroadcastMessage) => m.data) as any
+          }
         return acc
       }, {} as Partial<Record<K, TTopicDataMap[K]>>)
       cb(dataMap)

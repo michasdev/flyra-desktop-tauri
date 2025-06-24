@@ -1,7 +1,6 @@
 "use client";
-import React, { useState } from "react";
+import { useState } from "react";
 import { MultiStepLoader as Loader } from "@/components/ui/multi-step-loader";
-import { IconSquareRoundedX } from "@tabler/icons-react";
 
 const loadingStates = [
   {
@@ -28,7 +27,7 @@ const loadingStates = [
 ];
 
 export function PanelLoader() {
-  const [loading, setLoading] = useState(true);
+  const [loading] = useState(true);
   return (
     <div className="flex items-center justify-center">
       {/* Core Loader Modal */}
