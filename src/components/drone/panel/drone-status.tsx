@@ -41,9 +41,9 @@ export default function DroneStatus() {
     }))
     
     setBme280({
-      humidity: bme280Data?.humidity || 0,
-      temperature: bme280Data?.temperature || 0,
-      pressure: bme280Data?.pressure || 0,
+      humidity: parseFloat((bme280Data?.humidity || 0).toFixed(2)),
+      temperature: parseFloat((bme280Data?.temperature || 0).toFixed(2)),
+      pressure: parseFloat((bme280Data?.pressure || 0).toFixed(2)),
     })
   }, [data])
 
