@@ -12,20 +12,20 @@ import {
   SidebarRail
 } from '@/components/ui/sidebar'
 import {
-  IconAlertCircle,
-  IconArrowBadgeRightFilled,
-  IconCloud,
-  IconDrone,
-  IconEye,
-  IconHelp,
-  IconHistory,
-  IconHome,
-  IconMessageChatbot,
-  IconWorld
-} from '@tabler/icons-react'
+  AlertCircle,
+  ArrowRightCircle,
+  Cloud,
+  Drone,
+  Eye,
+  HelpCircle,
+  History,
+  Home,
+  Bot,
+  Globe
+} from 'lucide-react'
+
 import { NavDrones } from '@/components/dashboard/core/nav-drones'
 
-// This is sample data.
 const data = {
   user: {
     name: 'Michel Freitas',
@@ -35,17 +35,17 @@ const data = {
   teams: [
     {
       name: 'Jaraguá',
-      logo: IconArrowBadgeRightFilled,
+      logo: ArrowRightCircle,
       org: 'Corpo de Bombeiros'
     },
     {
       name: 'Pirituba',
-      logo: IconArrowBadgeRightFilled,
+      logo: ArrowRightCircle,
       org: 'Corpo de Bombeiros'
     },
     {
       name: 'Amazonas',
-      logo: IconArrowBadgeRightFilled,
+      logo: ArrowRightCircle,
       org: 'Corpo de Bombeiros'
     }
   ],
@@ -53,42 +53,42 @@ const data = {
     {
       title: 'Visão Geral',
       url: '/home',
-      icon: IconHome
+      icon: Home
     },
     {
       title: 'Histórico e Relatórios',
       url: 'x',
-      icon: IconHistory
+      icon: History
     },
     {
       title: 'Alertas',
       url: 'x',
-      icon: IconAlertCircle
+      icon: AlertCircle
     },
     {
       title: 'Condições Climáticas',
       url: 'x',
-      icon: IconCloud
+      icon: Cloud
     }
   ],
   drones: [
     {
       name: 'Visão Global',
       url: '/x',
-      icon: IconEye
+      icon: Eye
     },
     {
       name: 'Drone 1',
-      icon: IconDrone,
+      icon: Drone,
       url: '/drone'
     },
     {
-      icon: IconDrone,
+      icon: Drone,
       name: 'Drone 2',
       url: 'x'
     },
     {
-      icon: IconDrone,
+      icon: Drone,
       name: 'Drone 3',
       url: 'x'
     }
@@ -97,17 +97,17 @@ const data = {
     {
       name: 'Suporte',
       url: 'x',
-      icon: IconMessageChatbot
+      icon: Bot
     },
     {
       name: 'FAQ',
       url: 'x',
-      icon: IconHelp
+      icon: HelpCircle
     },
     {
       name: 'Website',
       url: 'x',
-      icon: IconWorld
+      icon: Globe
     }
   ]
 }

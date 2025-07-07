@@ -12,7 +12,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem
 } from '@/components/ui/sidebar'
-import { Icon } from '@tabler/icons-react'
+import { LucideIcon } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
 export function NavMain({
@@ -21,7 +21,7 @@ export function NavMain({
   items: {
     title: string
     url: string
-    icon?: Icon
+    icon?: LucideIcon
     isActive?: boolean
     items?: {
       title: string

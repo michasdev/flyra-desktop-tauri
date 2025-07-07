@@ -5,8 +5,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem
 } from '@/components/ui/sidebar'
+import { LucideIcon } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
-import { Icon } from '@tabler/icons-react'
 
 export function NavDrones({
   items
@@ -14,7 +14,7 @@ export function NavDrones({
   items: {
     name: string
     url: string
-    icon: Icon
+    icon: LucideIcon
   }[]
 }) {
   return (
