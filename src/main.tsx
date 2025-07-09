@@ -3,16 +3,16 @@
   import React, { Suspense } from 'react'
   import ReactDOM from 'react-dom/client'
   import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
-  import { Toaster } from '@/components/ui/sonner'
-  import QueryProvider from './providers/query.provider'
-  import { UserStoreProvider } from '@/providers/stores/user-store.provider'
-  import { ProtectedRoute } from '@/components/shared/auth/protected-route'
-  import DashboardLayout from '@/components/dashboard/sidebar-layout'
+  import { Toaster } from '@shared/components/ui/sonner'
+  import QueryProvider from '@shared/providers/query.provider'
+  import { UserStoreProvider } from '@user/providers/user-store.provider'
+  import { ProtectedRoute } from '@auth/components/auth/protected-route'
+  import DashboardLayout from '@shared/components/dashboard/sidebar-layout'
   import { Loader } from 'lucide-react'
   
-  const LoginPage = React.lazy(() => import('@/pages/login/login-page'))
-  const HomePage = React.lazy(() => import('@/pages/home/home-page'))
-  const DronePage = React.lazy(() => import('@/pages/drone/drone-page'))
+  const LoginPage = React.lazy(() => import('@auth/pages/login-page'))
+  const HomePage = React.lazy(() => import('@dashboard/pages/home/home-page'))
+  const DronePage = React.lazy(() => import('@drone/pages/drone-page'))
   
   const SuspenseLoader = () => {
     return (

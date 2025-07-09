@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --debug",
+    "dev": "vite",
     "build": "dotenv -e .env -- tsc && vite build",
     "build:apk": "./build-and-sign-apk.sh",
     "preview": "vite preview",

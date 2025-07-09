@@ -9,7 +9,12 @@ export default defineConfig(async () => ({
   plugins: [react()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      '@assets': path.resolve(__dirname, './src/assets'),
+      '@drone': path.resolve(__dirname, './src/features/drone'),
+      '@auth': path.resolve(__dirname, './src/features/auth'),
+      '@user': path.resolve(__dirname, './src/features/user'),
+      '@dashboard': path.resolve(__dirname, './src/features/dashboard'),
+      '@shared': path.resolve(__dirname, './src/features/shared'),
     },
   },
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`

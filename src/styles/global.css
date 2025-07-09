@@ -31,7 +31,7 @@
     --chart-4: 223 30% 78%;
     --chart-5: 223 48% 44%;
     --radius: 1.1rem;
-    --sidebar-background: var(--card);
+    --sidebar-background: var(--background);
     --sidebar-foreground: var(--foreground);
     --sidebar-primary: var(--primary);
     --sidebar-primary-foreground: var(--primary-foreground);

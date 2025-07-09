@@ -7,8 +7,15 @@
     "allowSyntheticDefaultImports": true,
     "baseUrl": "./",
     "paths": {
-      "@/*": ["src/*"]
+      "@assets/*": ["src/assets/*"],
+      "@drone/*": ["src/features/drone/*"],
+      "@auth/*": ["src/features/auth/*"],
+      "@user/*": ["src/features/user/*"],
+      "@dashboard/*": ["src/features/dashboard/*"],
+      "@shared/*": ["src/features/shared/*"]
     }
   },
-  "include": ["vite.config.ts"]
+  "include": [
+    "vite.config.ts"
+  ]
 }
