@@ -10,8 +10,9 @@ interface IRouteName {
   [key: string]: string
 }
 const routeName: IRouteName = {
-  '/home': 'Visão Geral',
-  '/drone': 'Gerenciar Drone'
+  '/home': 'Plataforma>Visão Geral',
+  '/drone': 'Drones>Drone 01>Gerenciar Drone',
+  '/user-settings': 'Usuário>Configurações da Conta'
 }
 
 export default function DashboardLayout() {
@@ -23,7 +24,7 @@ export default function DashboardLayout() {
       <SidebarInset>
         <SiteHeader page={routeName[pathname]}>
           {pathname.includes('drone') && (
-            <div className="flex flex-row text-muted-foreground gap-3 md:w-full justify-end">
+            <div className="flex flex-row text-muted-foreground gap-3 md:w-full justify-end text-nowrap">
               <Status status="online">
                 <StatusIndicator />
                 <StatusLabel />
@@ -38,7 +39,7 @@ export default function DashboardLayout() {
         <div className="flex flex-1 flex-col gap-4 p-2 max-md:px-4">
           <Outlet />
           {pathname.includes('drone') && isMobile && (
-            <div className="flex flex-col gap-4 p-2 pl-0 h-full">
+            <div className="flex flex-col gap-4 pl-0 h-full">
               <DroneStatus />
               <ComponentsStatus />
             </div>
@@ -46,7 +47,7 @@ export default function DashboardLayout() {
         </div>
       </SidebarInset>
       {pathname.includes('drone') && !isMobile && (
-        <div className="max-w-[var(--sidebar-width)+100px] xl:max-w-fit flex flex-col gap-4 p-2 pl-0 h-full">
+        <div className="max-w-[var(--sidebar-width)+100px] xl:max-w-fit flex flex-col gap-4 h-full">
           <DroneStatus />
           <ComponentsStatus />
         </div>

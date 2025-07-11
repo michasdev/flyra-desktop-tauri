@@ -1,7 +1,7 @@
 import * as React from 'react'
 
 
-export function useIsMobile(MOBILE_BREAKPOINT = 768) {
+export function useIsMobile(MOBILE_BREAKPOINT = 1000) {
   const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)
 
   React.useEffect(() => {

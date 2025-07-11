@@ -13,6 +13,7 @@
   const LoginPage = React.lazy(() => import('@auth/pages/login-page'))
   const HomePage = React.lazy(() => import('@dashboard/pages/home/home-page'))
   const DronePage = React.lazy(() => import('@drone/pages/drone-page'))
+  const UserSettingsPage = React.lazy(() => import('@user/pages/settings'))
   
   const SuspenseLoader = () => {
     return (
@@ -46,6 +47,14 @@
                     element={
                       <Suspense fallback={<SuspenseLoader />}>
                         <DronePage />
+                      </Suspense>
+                    }
+                  />
+                  <Route
+                    path="user-settings"
+                    element={
+                      <Suspense fallback={<SuspenseLoader />}>
+                        <UserSettingsPage />
                       </Suspense>
                     }
                   />
