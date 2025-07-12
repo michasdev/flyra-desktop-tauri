@@ -14,7 +14,7 @@ export default function ComponentsStatus() {
       <CardContent className='pt-4'>
         <div className="flex w-auto flex-col gap-2">
           {/* Smoke Sensor */}
-          <div className="flex flex-row justify-between items-center rounded-lg border border-primary/40 p-3">
+          <div className="flex flex-row justify-between items-center rounded-lg border border-primary dark:border-primary/40 p-3">
             <div className="flex flex-row items-center gap-3">
               <div className="rounded-full bg-muted p-2">
                 <AlertTriangle className="h-5 w-5 text-yellow-500" />
@@ -31,7 +31,7 @@ export default function ComponentsStatus() {
 
           {/* Main Camera */}
           {/* Main Camera */}
-          <div className="flex flex-row justify-between items-center rounded-lg border border-primary/40 p-3">
+          <div className="flex flex-row justify-between items-center rounded-lg border border-primary dark:border-primary/40 p-3">
             <div className="flex flex-row items-center gap-3">
               <div className="rounded-full bg-muted p-2">
                 <Camera className="h-5 w-5 text-blue-500" />
@@ -47,7 +47,7 @@ export default function ComponentsStatus() {
           </div>
 
           {/* Thermal Camera */}
-          <div className="flex flex-row justify-between items-center rounded-lg border border-primary/40 p-3">
+          <div className="flex flex-row justify-between items-center rounded-lg border border-primary dark:border-primary/40 p-3">
             <div className="flex flex-row items-center gap-3">
               <div className="rounded-full bg-muted p-2">
                 <Camera className="h-5 w-5 text-red-500" />
@@ -63,7 +63,7 @@ export default function ComponentsStatus() {
           </div>
 
           {/* Humidity & Temperature */}
-          <div className="flex flex-row justify-between items-center rounded-lg border border-primary/40 p-3">
+          <div className="flex flex-row justify-between items-center rounded-lg border border-primary dark:border-primary/40 p-3">
             <div className="flex flex-row items-center gap-3">
               <div className="rounded-full bg-muted p-2">
                 <div className="relative">
@@ -82,7 +82,7 @@ export default function ComponentsStatus() {
           </div>
 
           {/* GPS Module */}
-          <div className="flex flex-row justify-between items-center rounded-lg border border-primary/40 p-3">
+          <div className="flex flex-row justify-between items-center rounded-lg border border-primary dark:border-primary/40 p-3">
             <div className="flex flex-row items-center gap-3">
               <div className="rounded-full bg-muted p-2">
                 <MapPin className="h-5 w-5 text-green-500" />

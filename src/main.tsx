@@ -1,68 +1,69 @@
-  import './styles/global.css'
-  
-  import React, { Suspense } from 'react'
-  import ReactDOM from 'react-dom/client'
-  import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
-  import { Toaster } from '@shared/components/ui/sonner'
-  import QueryProvider from '@shared/providers/query.provider'
-  import { UserStoreProvider } from '@user/providers/user-store.provider'
-  import { ProtectedRoute } from '@auth/components/auth/protected-route'
-  import DashboardLayout from '@shared/components/dashboard/sidebar-layout'
-  import { Loader } from 'lucide-react'
-  
-  const LoginPage = React.lazy(() => import('@auth/pages/login-page'))
-  const HomePage = React.lazy(() => import('@dashboard/pages/home/home-page'))
-  const DronePage = React.lazy(() => import('@drone/pages/drone-page'))
-  const UserSettingsPage = React.lazy(() => import('@user/pages/settings'))
-  
-  const SuspenseLoader = () => {
-    return (
-      <div className="w-full h-full flex items-center justify-center">
-        <Loader className="animate-spin" />
-      </div>
-    )
-  }
-  
-  ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
-    <React.StrictMode>
-      <Router>
-        <QueryProvider>
-          <UserStoreProvider>
-            <Toaster position="top-center" />
-            <Routes>
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="*" element={<Navigate to="/home" />} />
-              <Route path="/" element={<ProtectedRoute />}>
-                <Route element={<DashboardLayout />}>
-                  <Route
-                    path="home"
-                    element={
-                      <Suspense fallback={<SuspenseLoader />}>
-                        <HomePage />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="drone"
-                    element={
-                      <Suspense fallback={<SuspenseLoader />}>
-                        <DronePage />
-                      </Suspense>
-                    }
-                  />
-                  <Route
-                    path="user-settings"
-                    element={
-                      <Suspense fallback={<SuspenseLoader />}>
-                        <UserSettingsPage />
-                      </Suspense>
-                    }
-                  />
-                </Route>
-              </Route>
-            </Routes>
-          </UserStoreProvider>
-        </QueryProvider>
-      </Router>
-    </React.StrictMode>
+import './styles/global.css'
+
+import React, { Suspense } from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { Toaster } from '@shared/components/ui/sonner'
+import QueryProvider from '@shared/providers/query.provider'
+import { UserStoreProvider } from '@user/providers/user-store.provider'
+import { ProtectedRoute } from '@auth/components/auth/protected-route'
+import DashboardLayout from '@shared/components/dashboard/sidebar-layout'
+import { Loader } from 'lucide-react'
+import { ThemeProvider } from '@shared/providers/theme.provider'
+
+const LoginPage = React.lazy(() => import('@auth/pages/login-page'))
+const HomePage = React.lazy(() => import('@dashboard/pages/home/home-page'))
+const DronePage = React.lazy(() => import('@drone/pages/drone-page'))
+const UserSettingsPage = React.lazy(() => import('@user/pages/settings'))
+
+const SuspenseLoader = () => {
+  return (
+    <div className="w-full h-full flex items-center justify-center">
+      <Loader className="animate-spin" />
+    </div>
   )
+}
+
+ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
+  <React.StrictMode>
+    <Router>
+      <QueryProvider>
+        <UserStoreProvider>
+          <Toaster position="top-center" />
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="*" element={<Navigate to="/home" />} />
+            <Route path="/" element={<ProtectedRoute />}>
+              <Route element={<ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme"><DashboardLayout /></ThemeProvider>}>
+                <Route
+                  path="home"
+                  element={
+                    <Suspense fallback={<SuspenseLoader />}>
+                      <HomePage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="drone"
+                  element={
+                    <Suspense fallback={<SuspenseLoader />}>
+                      <DronePage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="user-settings"
+                  element={
+                    <Suspense fallback={<SuspenseLoader />}>
+                      <UserSettingsPage />
+                    </Suspense>
+                  }
+                />
+              </Route>
+            </Route>
+          </Routes>
+        </UserStoreProvider>
+      </QueryProvider>
+    </Router>
+  </React.StrictMode>
+)

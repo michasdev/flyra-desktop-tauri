@@ -133,7 +133,7 @@ export default function DroneStatus() {
             />
           </div>
 
-          <div className="rounded-lg border border-primary/40 [background-size:20px_20px] [background-image:radial-gradient(hsl(var(--muted))_1px,transparent_1px)] p-4">
+          <div className="rounded-lg border border-primary dark:border-primary/40 [background-size:20px_20px] [background-image:radial-gradient(hsl(var(--muted))_1px,transparent_1px)] p-4">
             <h3 className="mb-2 text-sm font-medium">Logs do Sistema</h3>
             <div className="space-y-2 text-xs text-muted-foreground"> 
               <div className="flex items-start gap-2">
@@ -158,13 +158,13 @@ export default function DroneStatus() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-lg border border-primary/40 [background-size:20px_20px] [background-image:radial-gradient(hsl(var(--muted))_1px,transparent_1px)] p-4">
+            <div className="rounded-lg border border-primary dark:border-primary/40 [background-size:20px_20px] [background-image:radial-gradient(hsl(var(--muted))_1px,transparent_1px)] p-4">
               <div className="text-center">
                 <div className="text-xs text-muted-foreground">Temperatura</div>
                 <div className="text-xl font-bold">{bme280.temperature}C˚</div>
               </div>
             </div>
-            <div className="rounded-lg border border-primary/40 [background-size:20px_20px] [background-image:radial-gradient(hsl(var(--muted))_1px,transparent_1px)] p-4">
+            <div className="rounded-lg border border-primary dark:border-primary/40 [background-size:20px_20px] [background-image:radial-gradient(hsl(var(--muted))_1px,transparent_1px)] p-4">
               <div className="text-center">
                 <div className="text-xs text-muted-foreground">Umidade do Ar</div>
                 <div className="text-xl font-bold">{bme280.humidity}%</div>

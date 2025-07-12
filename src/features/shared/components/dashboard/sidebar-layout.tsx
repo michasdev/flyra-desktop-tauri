@@ -6,6 +6,7 @@ import DroneStatus from '@drone/components/panel/drone-status'
 import ComponentsStatus from '@drone/components/panel/components-status'
 import { useIsMobile } from '@shared/hooks/misc/use-mobile'
 import { Status, StatusIndicator, StatusLabel } from '@shared/components/ui/status'
+import { ThemeSwitcher } from '@shared/components/ui/theme-switcher'
 interface IRouteName {
   [key: string]: string
 }
@@ -35,6 +36,7 @@ export default function DashboardLayout() {
               </Status>
             </div>
           )}
+          <ThemeSwitcher/>
         </SiteHeader>
         <div className="flex flex-1 flex-col gap-4 p-2 max-md:px-4">
           <Outlet />

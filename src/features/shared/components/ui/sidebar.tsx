@@ -321,7 +321,7 @@ const SidebarInset = React.forwardRef<HTMLDivElement, React.ComponentProps<'main
       <main
         ref={ref}
         className={cn(
-          'bg-gradient-to-t from-card/10 relative flex w-full flex-1 flex-col bg-card/30',
+          'bg-gradient-to-t from-card/10 relative flex w-full flex-1 flex-col bg-background dark:bg-card/30',
           'md:peer-data-[variant=inset]:m-3 md:peer-data-[state=collapsed]:peer-data-[variant=inset]:ml-3 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:mr-0 md:peer-data-[variant=inset]:rounded-3xl md:peer-data-[variant=inset]:shadow',
           className
         )}

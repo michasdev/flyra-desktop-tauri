@@ -17,8 +17,8 @@ export default function DroneLiveVideo({ show = true }: { show?: boolean }) {
       )}
 
       {show && !isOnline && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black/70 text-white">
-          <div className="text-center p-4 bg-black/50 rounded-lg">
+        <div className="absolute inset-0 flex items-center justify-center bg-muted dark:bg-background text-white">
+          <div className="text-center p-4 bg-black/50 dark:bg-muted/50 rounded-lg">
             <span className="block">Conexão com a câmera perdida</span>
             <span className="block text-sm mt-1">Reconectando...</span>
           </div>

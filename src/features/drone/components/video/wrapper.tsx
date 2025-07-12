@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@shared/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@shared/components/ui/tabs'
 import DroneLiveVideo from '@drone/components/video/live'
+import DroneLiveVideoThermal from './thermal'
 export default function DroneVideoWrapper() {
   return (
     <Card className="card-gradient max-md:sticky max-md:top-2 max-md:z-40">
@@ -20,6 +21,7 @@ export default function DroneVideoWrapper() {
             <DroneLiveVideo show={true} />
           </TabsContent>
           <TabsContent value="thermal" className="mt-4">
+            <DroneLiveVideoThermal />
           </TabsContent>
         </Tabs>
       </CardContent>
