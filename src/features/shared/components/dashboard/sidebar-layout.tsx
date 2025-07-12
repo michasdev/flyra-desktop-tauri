@@ -13,7 +13,8 @@ interface IRouteName {
 const routeName: IRouteName = {
   '/home': 'Plataforma>Visão Geral',
   '/drone': 'Drones>Drone 01>Gerenciar Drone',
-  '/user-settings': 'Usuário>Configurações da Conta'
+  '/user-settings': 'Usuário>Configurações da Conta',
+  '/unknown': 'Drone Desconhecido'
 }
 
 export default function DashboardLayout() {

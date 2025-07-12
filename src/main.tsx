@@ -14,6 +14,7 @@ import { ThemeProvider } from '@shared/providers/theme.provider'
 const LoginPage = React.lazy(() => import('@auth/pages/login-page'))
 const HomePage = React.lazy(() => import('@dashboard/pages/home/home-page'))
 const DronePage = React.lazy(() => import('@drone/pages/drone-page'))
+const UnknownDronePage = React.lazy(() => import('@drone/pages/unknown-drone-page'))
 const UserSettingsPage = React.lazy(() => import('@user/pages/settings'))
 
 const SuspenseLoader = () => {
@@ -56,6 +57,14 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
                   element={
                     <Suspense fallback={<SuspenseLoader />}>
                       <UserSettingsPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="unknown"
+                  element={
+                    <Suspense fallback={<SuspenseLoader />}>
+                      <UnknownDronePage />
                     </Suspense>
                   }
                 />
