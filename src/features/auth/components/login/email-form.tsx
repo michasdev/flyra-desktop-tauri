@@ -13,9 +13,9 @@ import { toast } from 'sonner'
 
 import { usePasswordLogin } from '@auth/hooks/usePasswordLogin'
 import Loader from '@shared/components/ui/loader'
-import { RectangleEllipsis } from 'lucide-react'
+import { EyeIcon, EyeOffIcon, RectangleEllipsis } from 'lucide-react'
 import { z } from 'zod'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useOtpLogin } from '@auth/hooks/useOtpLogin'
 
 export default function EmailForm({
@@ -33,6 +33,8 @@ export default function EmailForm({
   const { register, handleSubmit, watch } = useForm<TUserEmailLogin>({
     resolver: zodResolver(UserEmailLoginSchema)
   })
+  const [isVisible, setIsVisible] = useState<boolean>(false)
+
 
   const watchEmail = watch('email')
 
@@ -86,6 +88,9 @@ export default function EmailForm({
     setEmail(watchEmail)
   }, [watchEmail])
 
+  const toggleVisibility = () => setIsVisible((prevState) => !prevState)
+
+
   return (
     <form onSubmit={handleSubmit(onSubmit, onError)} className="px-1 flex flex-col gap-5">
       <div className="flex flex-col gap-2 items-center">
@@ -98,14 +103,31 @@ export default function EmailForm({
           <Input {...register('email')} className="h-11" />
         </div>
         <div className="flex flex-col gap-2 w-full">
-          <Label className="absolute -mt-[0.30rem] ml-4 bg-background">Senha</Label>
-          <Input {...register('password')} className="h-11" />
+          <div className="relative">
+            <Label className="absolute -mt-[0.30rem] ml-4 bg-background">Senha</Label>
+            <Input {...register('password')} type={isVisible ? "text" : "password"} className="pe-9 h-11" />
+            <button
+              className="text-muted-foreground/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 absolute inset-y-0 end-0 flex h-full w-9 items-center justify-center rounded-e-md transition-[color,box-shadow] outline-none focus:z-10 focus-visible:ring-[3px] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
+              type="button"
+              onClick={toggleVisibility}
+              aria-label={isVisible ? "Hide password" : "Show password"}
+              aria-pressed={isVisible}
+              aria-controls="password"
+            >
+              {isVisible ? (
+                <EyeOffIcon size={16} aria-hidden="true" />
+              ) : (
+                <EyeIcon size={16} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+
           <p className="text-sm text-muted-foreground cursor-pointer" onClick={handlePasswordReset}>
             Esqueceu sua senha ou ainda não tem uma?
           </p>
         </div>
         <Button
-          className="h-11 text-foreground relative flex flex-row items-center w-full"
+          className="h-11 text-primary-foreground dark:text-foreground relative flex flex-row items-center w-full"
           type="submit"
           disabled={isLoadingLogin}
         >

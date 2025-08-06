@@ -5,11 +5,11 @@ import data from './data.json'
 export default function Page() {
   return (
   <div className="flex w-full justify-center">
-    <div className="@container/main flex flex-1 flex-col gap-2 max-w-6xl">
+    <div className="@container/main flex flex-1 flex-col gap-2 max-lg:max-w-screen overflow-hidden max-w-6xl">
       <div className="flex flex-col flex-1 p-0 md:p-6 w-full">
         {/* <PanelLoader /> */}
         <div className="flex w-full flex-1 flex-col">
-          <div className="px-0 md:px-4 lg:px-6 overflow-x-auto overflow-y-visible">
+          <div className="px-0 md:px-4 lg:px-6 overflow-hidden">
             <SectionCards />
           </div>
           <div className="flex flex-col w-full gap-6">

@@ -77,7 +77,7 @@ export default function OtpForm({
           </p>
         </div>
         <Button
-          className="h-11 text-foreground relative flex flex-row items-center w-full"
+          className="h-11 text-primary-foreground dark:text-foreground relative flex flex-row items-center w-full"
           type="button"
           onClick={() => submit(email, otpCode)}
           disabled={isLoadingLogin || isLoadingSendOtp}

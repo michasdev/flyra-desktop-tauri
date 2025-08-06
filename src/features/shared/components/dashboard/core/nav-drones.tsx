@@ -5,7 +5,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem
 } from '@shared/components/ui/sidebar'
-import { LucideIcon } from 'lucide-react'
+import { LucideIcon, WifiOff } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
 export function NavDrones({
@@ -14,6 +14,7 @@ export function NavDrones({
   items: {
     name: string
     url: string
+    disabled?: boolean
     icon: LucideIcon
   }[]
 }) {
@@ -24,9 +25,10 @@ export function NavDrones({
         {items.map((item) => (
           <SidebarMenuItem key={item.name}>
             <SidebarMenuButton asChild>
-              <NavLink to={item.url}>
+              <NavLink to={item.url} aria-disabled={item.disabled ?? false}>
                 <item.icon />
                 <span>{item.name}</span>
+                {item.disabled && <div className='ml-auto'><WifiOff className='size-4 text-red-500'/></div>}
               </NavLink>
             </SidebarMenuButton>
           </SidebarMenuItem>

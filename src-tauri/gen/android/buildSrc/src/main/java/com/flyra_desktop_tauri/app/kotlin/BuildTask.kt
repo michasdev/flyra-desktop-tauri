@@ -16,11 +16,15 @@ open class BuildTask : DefaultTask() {
 
     @TaskAction
     fun assemble() {
-        val tauriCommand = if (Os.isFamily(Os.FAMILY_WINDOWS)) "npx.cmd" else "npx"
+        val executable = """node""";
         try {
-            runTauriCli(tauriCommand)
+            runTauriCli(executable)
         } catch (e: Exception) {
-            throw GradleException("Failed to run Tauri CLI", e)
+            if (Os.isFamily(Os.FAMILY_WINDOWS)) {
+                runTauriCli("$executable.cmd")
+            } else {
+                throw e;
+            }
         }
     }
 

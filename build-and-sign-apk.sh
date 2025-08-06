@@ -10,7 +10,7 @@ APK_SIGNED="src-tauri/gen/android/app/build/outputs/apk/universal/release/app-un
 
 # === PASSO 1: BUILD COM TAURI ===
 echo "🚀 Construindo APK com Tauri..."
-npx tauri android build 
+npm run tauri android build 
 if [ $? -ne 0 ]; then
   echo "❌ Erro ao construir com Tauri."
   exit 1

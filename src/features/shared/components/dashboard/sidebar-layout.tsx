@@ -21,40 +21,41 @@ export default function DashboardLayout() {
   const { pathname }: { pathname: keyof typeof routeName } = useLocation()
   const isMobile = useIsMobile()
   return (
-    <SidebarProvider>
-      <AppSidebar variant="inset" />
-      <SidebarInset>
-        <SiteHeader page={routeName[pathname]}>
-          {pathname.includes('drone') && (
-            <div className="flex flex-row text-muted-foreground gap-3 md:w-full justify-end text-nowrap">
-              <Status status="online">
-                <StatusIndicator />
-                <StatusLabel />
-              </Status>
-              <Status status="connecting">
-                <StatusIndicator />
-                <StatusLabel />
-              </Status>
-            </div>
-          )}
-          <ThemeSwitcher/>
-        </SiteHeader>
-        <div className="flex flex-1 flex-col gap-4 p-2 max-md:px-4">
-          <Outlet />
-          {pathname.includes('drone') && isMobile && (
-            <div className="flex flex-col gap-4 pl-0 h-full">
-              <DroneStatus />
-              <ComponentsStatus />
-            </div>
-          )}
-        </div>
-      </SidebarInset>
-      {pathname.includes('drone') && !isMobile && (
-        <div className="max-w-[var(--sidebar-width)+100px] xl:max-w-fit flex flex-col gap-4 h-full">
-          <DroneStatus />
-          <ComponentsStatus />
-        </div>
-      )}
-    </SidebarProvider>
+
+      <SidebarProvider>
+        <AppSidebar variant="inset" />
+        <SidebarInset>
+          <SiteHeader page={routeName[pathname]}>
+            {pathname.includes('drone') && (
+              <div className="flex flex-row text-muted-foreground gap-3 md:w-full justify-end text-nowrap">
+                <Status status="online">
+                  <StatusIndicator />
+                  <StatusLabel />
+                </Status>
+                <Status status="connecting">
+                  <StatusIndicator />
+                  <StatusLabel />
+                </Status>
+              </div>
+            )}
+            {!pathname.includes('drone') && <ThemeSwitcher />}
+          </SiteHeader>
+          <div className="flex flex-1 flex-col gap-4 p-2 max-md:px-4">
+            <Outlet />
+            {pathname.includes('drone') && isMobile && (
+              <div className="flex flex-col gap-4 pl-0 h-full">
+                <DroneStatus />
+                <ComponentsStatus />
+              </div>
+            )}
+          </div>
+        </SidebarInset>
+        {pathname.includes('drone') && !isMobile && (
+          <div className="max-w-[var(--sidebar-width)+100px] xl:max-w-fit flex flex-col gap-4 h-full">
+            <DroneStatus />
+            <ComponentsStatus />
+          </div>
+        )}
+      </SidebarProvider>
   )
 }

@@ -85,12 +85,14 @@ const data = {
     {
       icon: Drone,
       name: 'Drone 2',
-      url: '/unknown'
+      url: '/unknown',
+      disabled: true,
     },
     {
       icon: Drone,
       name: 'Drone 3',
-      url: '/unknown'
+      url: '/unknown',
+      disabled: true,
     }
   ],
   projects: [

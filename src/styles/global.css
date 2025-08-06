@@ -24,7 +24,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 240 17.0732% 91.9608%;
     --input: 0 0% 92.1569%;
-    --ring: 0 0% 0%;
+    --ring: var(--primary);
     --chart-1: 219 100% 65%;
     --chart-2: 204 100% 70%;
     --chart-3: 244 19% 28%;
