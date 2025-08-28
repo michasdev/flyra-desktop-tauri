@@ -7,6 +7,7 @@ import ComponentsStatus from '@drone/components/panel/components-status'
 import { useIsMobile } from '@shared/hooks/misc/use-mobile'
 import { Status, StatusIndicator, StatusLabel } from '@shared/components/ui/status'
 import { ThemeSwitcher } from '@shared/components/ui/theme-switcher'
+import Navbar from '@shared/components/dashboard/navbar'
 interface IRouteName {
   [key: string]: string
 }
@@ -21,7 +22,8 @@ export default function DashboardLayout() {
   const { pathname }: { pathname: keyof typeof routeName } = useLocation()
   const isMobile = useIsMobile()
   return (
-
+<>
+  
       <SidebarProvider>
         <AppSidebar variant="inset" />
         <SidebarInset>
@@ -57,5 +59,7 @@ export default function DashboardLayout() {
           </div>
         )}
       </SidebarProvider>
+      {isMobile && <Navbar/>}
+</>
   )
 }
