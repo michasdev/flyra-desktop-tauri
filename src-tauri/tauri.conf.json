@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "flyra-desktop-tauri",
+  "productName": "Flyra",
   "version": "0.1.0",
   "identifier": "com.flyra-desktop-tauri.app",
   "build": {
@@ -13,8 +13,9 @@
     "windows": [
       {
         "title": "Flyra Desktop",
-        "width": 900,
-        "height": 700
+        "width": 1200,
+        "height": 900,
+        "zoomHotkeysEnabled": true
       }
     ],
     "security": {

@@ -50,6 +50,9 @@ module.exports = {
         }
       },
       borderRadius: {
+        '3xl': 'calc(var(--radius) + 6px)',
+        '2xl': 'calc(var(--radius) + 4px)',
+        xl: 'calc(var(--radius) + 2px)',
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
