@@ -10,6 +10,7 @@ import { ProtectedRoute } from '@auth/components/auth/protected-route'
 import DashboardLayout from '@shared/components/dashboard/sidebar-layout'
 import { Loader } from 'lucide-react'
 import { ThemeProvider } from '@shared/providers/theme.provider'
+import { AlertListener } from '@shared/components/AlertListener'
 
 const LoginPage = React.lazy(() => import('@auth/pages/login-page'))
 const HomePage = React.lazy(() => import('@dashboard/pages/home/home-page'))
@@ -31,6 +32,7 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
       <QueryProvider>
         <UserStoreProvider>
           <Toaster position="top-center" />
+          <AlertListener />
           <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="*" element={<Navigate to="/home" />} />
