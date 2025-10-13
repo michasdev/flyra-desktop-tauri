@@ -26,7 +26,8 @@
       "@auth/*": ["src/features/auth/*"],
       "@user/*": ["src/features/user/*"],
       "@dashboard/*": ["src/features/dashboard/*"],
-      "@shared/*": ["src/features/shared/*"]
+      "@shared/*": ["src/features/shared/*"],
+      "@team/*": ["src/features/team/*"]
     }
   },
   "include": ["src"],
