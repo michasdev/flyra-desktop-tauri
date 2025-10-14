@@ -11,44 +11,20 @@ import {
   SidebarHeader,
   SidebarRail
 } from '@shared/components/ui/sidebar'
-import {
-  AlertCircle,
-  ArrowRightCircle,
-  Cloud,
-  Drone,
-  Eye,
-  HelpCircle,
-  History,
-  Home,
-  Bot,
-  Globe
-} from 'lucide-react'
+import { AlertCircle, Cloud, Drone, Eye, HelpCircle, History, Home, Bot, Globe } from 'lucide-react'
 
 import { NavDrones } from '@shared/components/dashboard/core/nav-drones'
+import { useTeamStore } from '@team/stores/team.store'
+import { userStore } from '@user/stores/user.store'
+
+const { user: _user } = userStore.getState()
 
 const data = {
   user: {
-    name: 'Michel Freitas',
-    email: 'contato@michelfreitas.com',
+    name: _user.name,
+    email: _user.email,
     avatar: '/'
   },
-  teams: [
-    {
-      name: 'Jaraguá',
-      logo: ArrowRightCircle,
-      org: 'Corpo de Bombeiros'
-    },
-    {
-      name: 'Pirituba',
-      logo: ArrowRightCircle,
-      org: 'Corpo de Bombeiros'
-    },
-    {
-      name: 'Amazonas',
-      logo: ArrowRightCircle,
-      org: 'Corpo de Bombeiros'
-    }
-  ],
   navMain: [
     {
       title: 'Visão Geral',
@@ -115,15 +91,22 @@ const data = {
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { teams } = useTeamStore()
+
+  const mappedTeams = teams.map(team => ({
+    name: team.name,
+    org: team.organizationName ?? '',
+    // precisei omitir o logo porque não é um react component
+  }))
   return (
     <Sidebar {...props}>
       <SidebarHeader>
-        <TeamSwitcher teams={data.teams} />
+        <TeamSwitcher teams={mappedTeams} />
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
         <NavDrones items={data.drones} />
-        <NavOthers items={data.projects}  />
+        <NavOthers items={data.projects} />
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} />

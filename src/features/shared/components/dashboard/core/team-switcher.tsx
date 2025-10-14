@@ -16,18 +16,26 @@ import {
   SidebarMenuItem,
   useSidebar
 } from '@shared/components/ui/sidebar'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger
+} from '@shared/components/ui/dialog'
+import CreateTeamForm from '@team/components/create-team-form'
+import { ArrowRightCircle } from 'lucide-react'
 
-export function TeamSwitcher({
-  teams
-}: {
-  teams: {
-    name: string
-    logo: React.ElementType
-    org: string
-  }[]
-}) {
+type Team = {
+  name: string
+  logo?: React.ElementType
+  org: string
+}
+
+export function TeamSwitcher({ teams }: { teams: Team[] }) {
   const { isMobile } = useSidebar()
   const [activeTeam, setActiveTeam] = React.useState(teams[0])
+  const [open, setOpen] = React.useState(false)
 
   if (!activeTeam) {
     return null
@@ -58,7 +66,9 @@ export function TeamSwitcher({
             side={isMobile ? 'bottom' : 'right'}
             sideOffset={4}
           >
-            <DropdownMenuLabel className="text-xs text-muted-foreground">Equipes Regionais</DropdownMenuLabel>
+            <DropdownMenuLabel className="text-xs text-muted-foreground">
+              Equipes Regionais
+            </DropdownMenuLabel>
             {teams.map((team, index) => (
               <DropdownMenuItem
                 key={team.name}
@@ -66,19 +76,31 @@ export function TeamSwitcher({
                 className="gap-2 p-2"
               >
                 <div className="flex size-6 items-center justify-center rounded-sm border">
-                  <team.logo className="size-4 shrink-0" />
+                  {team.logo && <team.logo className="size-4 shrink-0" />}
+                  {!team.logo && <ArrowRightCircle className="size-4 shrink-0" />}
                 </div>
                 {team.name}
                 <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
               </DropdownMenuItem>
             ))}
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="gap-2 p-2">
-              <div className="flex size-6 items-center justify-center rounded-md border bg-background">
-                <Plus className="size-4" />
-              </div>
-              <div className="font-medium text-muted-foreground">Adicionar Equipe</div>
-            </DropdownMenuItem>
+            <Dialog open={open} onOpenChange={setOpen}>
+              <DropdownMenuItem className="gap-2 p-2 flex-1 w-full" asChild>
+                <DialogTrigger>
+                  <div className="flex size-6 items-center justify-center rounded-full border p-1">
+                    <Plus className="size-4 shrink-0" />
+                  </div>
+                  Adicionar Equipe
+                  <DropdownMenuShortcut>⌘{teams.length + 1}</DropdownMenuShortcut>
+                </DialogTrigger>
+              </DropdownMenuItem>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Adicionar Equipe</DialogTitle>
+                </DialogHeader>
+                <CreateTeamForm onCreated={() => setOpen(false)} />
+              </DialogContent>
+            </Dialog>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>
