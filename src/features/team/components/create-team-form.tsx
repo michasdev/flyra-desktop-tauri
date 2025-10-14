@@ -7,7 +7,6 @@ import { CreateTeamSchema, TCreateTeam } from '@team/validators/createTeam.schem
 import { UsersMultiSelect } from '@team/components/users-multi-select'
 import { useState } from 'react'
 import { useTeamStore } from '@team/stores/team.store'
-import { userStore } from '@user/stores/user.store'
 
 export default function CreateTeamForm({ onCreated }: { onCreated?: () => void }) {
   const {
@@ -20,10 +19,10 @@ export default function CreateTeamForm({ onCreated }: { onCreated?: () => void }
 
   const [users, setUsers] = useState<any[]>([])
   const { setTeam } = useTeamStore()
-  const { user } = userStore()
 
   const onSubmit = (data: TCreateTeam) => {
-    setTeam({ ...data, users, organizationName: user.organizationId })
+    // setTeam({ ...data, users, organizationName: user?.organizationName || '' }) // a store do user não o nome da org
+    setTeam({ ...data, users, organizationName: "Corpo de Bombeiros" })
     if (onCreated) onCreated()
   }
 
