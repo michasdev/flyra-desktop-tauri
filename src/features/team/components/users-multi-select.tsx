@@ -12,22 +12,31 @@ import {
   CommandList
 } from '@shared/components/ui/command.tsx'
 import { Popover, PopoverContent, PopoverTrigger } from '@shared/components/ui/popover.tsx'
+import { EUserRole } from '@user/models/role'
 
 type User = {
   id: string
   name: string
+  role: EUserRole
+  isVerified?: Boolean
+  email: string
 }
 
 const userOptions: User[] = [
-  { id: '1', name: 'Ana Souza' },
-  { id: '2', name: 'Bruno Oliveira' },
-  { id: '3', name: 'Carla Silva' },
-  { id: '4', name: 'Diego Santos' },
-  { id: '5', name: 'Eduarda Lima' },
-  { id: '6', name: 'Felipe Costa' },
-  { id: '7', name: 'Gabriela Rocha' },
-  { id: '8', name: 'Henrique Alves' },
-  { id: '9', name: 'Isabela Martins' }
+  { id: '7fd7a5a9-b993-4117-b402-4a6486fb4c5c', name: 'Ana Souza', role: EUserRole.ORG_ADMIN, isVerified: true, email: 'ana.souza@flyra.tech' },
+  { id: 'ca495ed1-464a-4dd6-b67f-32eae052d3a8', name: 'Bruno Oliveira', role: EUserRole.ORG_OPERATOR, isVerified: true, email: 'bruno.oliveira@flyra.tech' },
+  { id: '40c3c91c-322e-4653-967f-d10f5c4f61bc', name: 'Carla Silva', role: EUserRole.ORG_OPERATOR, isVerified: true, email: 'carla.silva@flyra.tech' },
+  { id: 'c2380a19-4566-48d9-95bc-fa0f9223bdde', name: 'Diego Santos', role: EUserRole.ORG_OPERATOR, isVerified: true, email: 'diego.santos@flyra.tech' },
+  { id: 'f5d2fdbc-3466-4ee1-9c46-93ac9cdd37af', name: 'Eduarda Lima', role: EUserRole.ORG_OPERATOR, isVerified: true, email: 'eduarda.lima@flyra.tech' },
+  { id: '3cba8588-7703-4714-8971-3e71eb9be3c2', name: 'Felipe Costa', role: EUserRole.ORG_OPERATOR, isVerified: true, email: 'felipe.costa@flyra.tech' },
+  { id: '7658fd79-797e-4813-9a68-20bc6ed9512a', name: 'Gabriela Rocha', role: EUserRole.ORG_OPERATOR, isVerified: true, email: 'gabriela.rocha@flyra.tech' },
+  { id: 'bf5cb95e-8257-43fb-8f87-da98ec07ea75', name: 'Henrique Alves', role: EUserRole.ORG_OBSERVER, isVerified: false, email: 'henrique.alves@flyra.tech' },
+  { id: 'd251b6af-ed06-4572-b623-25bc30001c27', name: 'Isabela Martins', role: EUserRole.ORG_OBSERVER, isVerified: false, email: 'isabela.martins@flyra.tech' },
+  { id: 'a1b2c3d4-e5f6-7a8b-9c0d-111111111111', name: 'João Pereira', role: EUserRole.ORG_OPERATOR, isVerified: true, email: 'joao.pereira@flyra.tech' },
+  { id: 'b2c3d4e5-f6a7-8b9c-0d1e-222222222222', name: 'Katarina Silva', role: EUserRole.ORG_OBSERVER, isVerified: false, email: 'katarina.silva@flyra.tech' },
+  { id: 'c3d4e5f6-a7b8-9c0d-1e2f-333333333333', name: 'Lucas Mendes', role: EUserRole.ORG_OPERATOR, isVerified: true, email: 'lucas.mendes@flyra.tech' },
+  { id: 'd4e5f6a7-b8c9-0d1e-2f3a-444444444444', name: 'Mariana Alves', role: EUserRole.ORG_ADMIN, isVerified: true, email: 'mariana.alves@flyra.tech' },
+  { id: 'e5f6a7b8-c9d0-1e2f-3a4b-555555555555', name: 'Rafael Gomes', role: EUserRole.ORG_OBSERVER, isVerified: false, email: 'rafael.gomes@flyra.tech' },
 ]
 
 export function UsersMultiSelect({
