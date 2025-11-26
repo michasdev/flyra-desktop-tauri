@@ -3,6 +3,7 @@ import './styles/global.css'
 import React, { Suspense } from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { NuqsAdapter } from 'nuqs/adapters/react-router/v6'
 import { Toaster } from '@shared/components/ui/sonner'
 import QueryProvider from '@shared/providers/query.provider'
 import { UserStoreProvider } from '@user/providers/user-store.provider'
@@ -17,6 +18,7 @@ const HomePage = React.lazy(() => import('@dashboard/pages/home/home-page'))
 const DronePage = React.lazy(() => import('@drone/pages/drone-page'))
 const UnknownDronePage = React.lazy(() => import('@drone/pages/unknown-drone-page'))
 const UserSettingsPage = React.lazy(() => import('@user/pages/settings'))
+const AlertPage = React.lazy(() => import('@shared/pages/alert-page'))
 
 const SuspenseLoader = () => {
   return (
@@ -29,11 +31,12 @@ const SuspenseLoader = () => {
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
     <Router>
-      <QueryProvider>
-        <UserStoreProvider>
-          <Toaster position="top-center" />
-          <AlertListener />
-          <Routes>
+      <NuqsAdapter>
+        <QueryProvider>
+          <UserStoreProvider>
+            <Toaster position="top-center" />
+            <AlertListener />
+            <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="*" element={<Navigate to="/home" />} />
             <Route path="/" element={<ProtectedRoute />}>
@@ -70,11 +73,20 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
                     </Suspense>
                   }
                 />
+                <Route
+                  path="alert"
+                  element={
+                    <Suspense fallback={<SuspenseLoader />}>
+                      <AlertPage />
+                    </Suspense>
+                  }
+                />
               </Route>
             </Route>
           </Routes>
         </UserStoreProvider>
       </QueryProvider>
+      </NuqsAdapter>
     </Router>
   </React.StrictMode>
 )

@@ -26,6 +26,8 @@ export type TStatusData = {
 export type TAlertData = {
   time: Date;
   type: 'Fire' | 'Smoke' | 'Fire+Smoke';
+  approved: boolean;
+  inReview: boolean;
 }
 
 export type TTopicDataMap = {

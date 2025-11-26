@@ -160,7 +160,7 @@ export default function EmailForm({
         </Button>
         <div className="flex flex-col gap-1 items-center text-sm">
           <p>Copiryght © 2025 Flyra Drones, Inc.</p>
-          <p>v0.0.1-rick-primarious</p>
+          <p>v1.2.4-99flyraflow</p>
         </div>
       </div>
     </form>
