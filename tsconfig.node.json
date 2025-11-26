@@ -11,6 +11,7 @@
       "@drone/*": ["src/features/drone/*"],
       "@auth/*": ["src/features/auth/*"],
       "@user/*": ["src/features/user/*"],
+      "@team/*": ["src/features/team/*"],
       "@dashboard/*": ["src/features/dashboard/*"],
       "@shared/*": ["src/features/shared/*"]
     }

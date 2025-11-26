@@ -7,5 +7,8 @@ export interface ITeamModel {
   users: {
     id: string
     name: string
+    role: string
+    isVerified: boolean
+    email: string
   }[]
 }

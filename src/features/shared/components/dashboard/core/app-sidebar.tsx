@@ -11,11 +11,12 @@ import {
   SidebarHeader,
   SidebarRail
 } from '@shared/components/ui/sidebar'
-import { AlertCircle, Cloud, Drone, Eye, HelpCircle, History, Home, Bot, Globe } from 'lucide-react'
+import { AlertCircle, Cloud, Drone, Eye, HelpCircle, History, Home, Bot, Globe, ShieldUser} from 'lucide-react'
 
 import { NavDrones } from '@shared/components/dashboard/core/nav-drones'
 import { useTeamStore } from '@team/stores/team.store'
 import { userStore } from '@user/stores/user.store'
+import { NavTeams } from './nav-teams'
 
 const { user: _user } = userStore.getState()
 
@@ -71,20 +72,27 @@ const data = {
       disabled: true,
     }
   ],
+  teams: [
+    {
+      name: 'Equipes',
+      url: '/team',
+      icon: ShieldUser
+    },
+  ],
   projects: [
     {
       name: 'Suporte',
-      url: 'x',
+      url: 'https://flyra.tech/contact',
       icon: Bot
     },
     {
       name: 'FAQ',
-      url: 'x',
+      url: 'https://flyra.tech/faq',
       icon: HelpCircle
     },
     {
       name: 'Website',
-      url: 'x',
+      url: 'https://flyra.tech',
       icon: Globe
     }
   ]
@@ -106,6 +114,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarContent>
         <NavMain items={data.navMain} />
         <NavDrones items={data.drones} />
+        {_user.role === 'ORG_ADMIN' || _user.role === 'SYSTEM_ADMIN' ? <NavTeams items={data.teams} /> : null}
         <NavOthers items={data.projects} />
       </SidebarContent>
       <SidebarFooter>

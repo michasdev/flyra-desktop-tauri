@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ChevronsUpDown, Plus } from 'lucide-react'
+import { ChevronsUpDown, Plus, ArrowRightCircle } from 'lucide-react'
 import miniFlyraLogo from '@assets/logos/logo-mini-80x80.png'
 import {
   DropdownMenu,
@@ -24,7 +24,6 @@ import {
   DialogTrigger
 } from '@shared/components/ui/dialog'
 import CreateTeamForm from '@team/components/create-team-form'
-import { ArrowRightCircle } from 'lucide-react'
 
 type Team = {
   name: string
