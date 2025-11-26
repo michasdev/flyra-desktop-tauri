@@ -4,7 +4,7 @@ import { Separator } from "@shared/components/ui/separator";
 import { DataTableTeam } from "@team/components/data-table-team";
 import { UsersMultiSelect } from "@team/components/users-multi-select";
 import { useTeamStore } from "@team/stores/team.store";
-import { Plus, UserPlus } from 'lucide-react';
+import { UserPlus } from 'lucide-react';
 import { useState } from "react";
 import { toast } from "sonner";
 
