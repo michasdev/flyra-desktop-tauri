@@ -15,6 +15,7 @@ export default defineConfig(async () => ({
       '@user': path.resolve(__dirname, './src/features/user'),
       '@dashboard': path.resolve(__dirname, './src/features/dashboard'),
       '@shared': path.resolve(__dirname, './src/features/shared'),
+      '@team': path.resolve(__dirname, './src/features/team'),
     },
   },
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
