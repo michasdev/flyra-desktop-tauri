@@ -103,6 +103,7 @@ export function useAlert() {
           
           if (timeDifference < thirtySecondsInMs) {
             toast.warning('Alerta recebido', {
+              duration: 10000,
               action: {
                 label: 'Ver alerta',
                 onClick: () => {
