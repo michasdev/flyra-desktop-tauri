@@ -1,7 +1,7 @@
 # === CONFIGURAÇÕES ===
 KEYSTORE="meu-keystore.jks"
-ALIAS="meu-alias"
-KEYSTORE_PASS="minhaSenhaSuperSecreta"
+ALIAS="${ANDROID_KEY_ALIAS:?Defina a variável de ambiente ANDROID_KEY_ALIAS}"
+KEYSTORE_PASS="${ANDROID_KEYSTORE_PASSWORD:?Defina a variável de ambiente ANDROID_KEYSTORE_PASSWORD}"
 DNAME="CN=Dev, OU=Mobile, O=MinhaEmpresa, L=Cidade, ST=Estado, C=BR"
 
 # Caminhos dos APKs
